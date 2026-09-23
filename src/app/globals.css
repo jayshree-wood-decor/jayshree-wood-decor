@@ -1680,6 +1680,214 @@ a:hover > .link-arrow svg {
   }
 }
 
+/* ---------- AR viewer ---------- */
+
+.ar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.ar__stage {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-height: 78vh;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(circle at 50% 35%, #fff 0%, var(--bg-alt) 75%);
+  box-shadow: var(--shadow-sm);
+}
+.ar__viewer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  --poster-color: transparent;
+}
+.ar__loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1.25rem;
+  pointer-events: none;
+}
+.ar__poster {
+  object-fit: cover;
+  opacity: 0.35;
+  filter: blur(2px) saturate(0.6);
+}
+.ar__progress {
+  position: relative;
+  width: min(220px, 60%);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(43, 33, 26, 0.12);
+}
+.ar__progress span {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+  transition: transform 0.2s var(--ease);
+}
+.ar__size {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  backdrop-filter: blur(6px);
+}
+.ar__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+.ar__group .mini-title {
+  display: block;
+}
+.ar__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.5rem;
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: 2px;
+}
+.ar__option {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.ar__option:hover {
+  border-color: var(--line-strong);
+}
+.ar__option.is-active {
+  border-color: var(--walnut);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--walnut);
+}
+.ar__thumb {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.ar__thumb--profile {
+  object-fit: contain;
+  background: #111;
+}
+.ar__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.ar__option-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ar__option-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.ar__swatches {
+  display: flex;
+  gap: 0.7rem;
+}
+.ar__swatch {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s var(--ease);
+}
+.ar__swatch:hover {
+  transform: scale(1.06);
+}
+.ar__swatch.is-active {
+  outline: 2px solid var(--walnut);
+  outline-offset: 3px;
+}
+.ar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.ar__actions .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+  transform: none;
+}
+.ar__help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.ar__help p {
+  flex: 1 1 220px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.ar__help strong {
+  color: var(--ink);
+}
+.ar__qr {
+  width: 140px;
+  height: 140px;
+  border-radius: var(--radius-sm);
+}
+.ar__note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .ar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ar__stage {
+    aspect-ratio: 1 / 1;
+  }
+  .ar__options {
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(200px, 62%);
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+  }
+  .ar__option {
+    scroll-snap-align: start;
+  }
+}
+
 /* ---------- Who we serve ---------- */
 
 .serve-list {

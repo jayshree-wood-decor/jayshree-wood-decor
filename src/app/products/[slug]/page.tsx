@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  AR_CATEGORY_KINDS,
+  AR_SECTION_ID,
   MOULDING_PROFILES,
   PRODUCT_CATEGORIES,
+  arModelsFor,
   getCategory,
   whatsappLink,
 } from "@/constants";
+import ArViewer from "@/components/ArViewer";
 import Gallery from "@/components/Gallery";
 import { ArrowRightIcon, CheckIcon, WhatsAppIcon } from "@/components/Icons";
 import { CtaBand, PageHero, SectionHeading } from "@/components/Sections";
@@ -31,6 +35,8 @@ export default async function CategoryPage(props: PageProps<"/products/[slug]">)
 
   const enquiry = `Hello Jayshree Wood Decor, I would like to enquire about ${category.name}.`;
   const others = PRODUCT_CATEGORIES.filter((c) => c.slug !== category.slug);
+  const arKind = AR_CATEGORY_KINDS[category.slug];
+  const arModels = arKind ? arModelsFor(arKind) : [];
 
   return (
     <>
@@ -141,6 +147,29 @@ export default async function CategoryPage(props: PageProps<"/products/[slug]">)
               text="Cross-section profiles we produce, listed by width × thickness. Custom profiles can be made on request."
             />
             <Gallery images={MOULDING_PROFILES} variant="profiles" />
+          </div>
+        </section>
+      )}
+
+      {arModels.length > 0 && (
+        <section
+          id={AR_SECTION_ID}
+          className={`section ${arKind === "moulding" ? "section--alt" : ""}`}
+        >
+          <div className="container">
+            <SectionHeading
+              eyebrow="Try it at home"
+              title="See it on your wall"
+              text={
+                arKind === "fluted"
+                  ? "Rotate a full 8 × 4 ft fluted panel in 3D, or open it in augmented reality on your phone to see it on your own wall at real size."
+                  : "Preview a 600 × 900 mm wall-moulding box in any of our standard profiles, then place it on your own wall at real size using your phone."
+              }
+            />
+            <ArViewer
+              models={arModels}
+              productName={arKind === "fluted" ? "fluted panel" : "wall moulding"}
+            />
           </div>
         </section>
       )}

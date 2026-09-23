@@ -1,0 +1,431 @@
+{
+  "finishes": [
+    {
+      "id": "white",
+      "name": "White Paint",
+      "color": "#eeebe4",
+      "roughness": 0.62
+    },
+    {
+      "id": "teak",
+      "name": "Teak Polish",
+      "color": "#8b5a2b",
+      "roughness": 0.45
+    },
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "color": "#4a4a4d",
+      "roughness": 0.6
+    }
+  ],
+  "models": [
+    {
+      "id": "fluted-reeded-wide",
+      "kind": "fluted",
+      "name": "Reeded · Wide",
+      "note": "45 mm rounded ribs",
+      "image": "/images/fluted/fluted-19.jpg",
+      "size": {
+        "width": 1220,
+        "height": 2440,
+        "thickness": 18
+      },
+      "flute": {
+        "type": "reeded",
+        "pitch": 45,
+        "depth": 6,
+        "segments": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "fluted-reeded-fine",
+      "kind": "fluted",
+      "name": "Reeded · Fine",
+      "note": "22 mm rounded ribs",
+      "image": "/images/fluted/fluted-25.jpg",
+      "size": {
+        "width": 1220,
+        "height": 2440,
+        "thickness": 18
+      },
+      "flute": {
+        "type": "reeded",
+        "pitch": 22,
+        "depth": 4,
+        "segments": 8
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "fluted-groove-wide",
+      "kind": "fluted",
+      "name": "Grooved · Wide",
+      "note": "70 mm strips, 20 mm grooves",
+      "image": "/images/fluted/fluted-21.jpg",
+      "size": {
+        "width": 1220,
+        "height": 2440,
+        "thickness": 18
+      },
+      "flute": {
+        "type": "groove",
+        "pitch": 70,
+        "width": 20,
+        "depth": 6
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "fluted-groove-slim",
+      "kind": "fluted",
+      "name": "Grooved · Slim",
+      "note": "30 mm strips, 8 mm grooves",
+      "image": "/images/fluted/fluted-17.jpg",
+      "size": {
+        "width": 1220,
+        "height": 2440,
+        "thickness": 18
+      },
+      "flute": {
+        "type": "groove",
+        "pitch": 30,
+        "width": 8,
+        "depth": 6
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-21-17-corner",
+      "kind": "moulding",
+      "name": "Corner",
+      "note": "21 × 17 mm profile",
+      "image": "/images/profiles/21-17-corner.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/21-17-corner.jpg",
+        "width": 21,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-22-12-center",
+      "kind": "moulding",
+      "name": "Center",
+      "note": "22 × 12 mm profile",
+      "image": "/images/profiles/22-12-center.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/22-12-center.jpg",
+        "width": 22,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-22-12-corner",
+      "kind": "moulding",
+      "name": "Corner",
+      "note": "22 × 12 mm profile",
+      "image": "/images/profiles/22-12-corner.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/22-12-corner.jpg",
+        "width": 22,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-22-12-corner-kani",
+      "kind": "moulding",
+      "name": "Corner Kani",
+      "note": "22 × 12 mm profile",
+      "image": "/images/profiles/22-12-corner-kani.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/22-12-corner-kani.jpg",
+        "width": 22,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-22-12-hr",
+      "kind": "moulding",
+      "name": "Half Round",
+      "note": "22 × 12 mm profile",
+      "image": "/images/profiles/22-12-hr.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/22-12-hr.jpg",
+        "width": 22,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-22-12-kanigolo",
+      "kind": "moulding",
+      "name": "Kani Golo",
+      "note": "22 × 12 mm profile",
+      "image": "/images/profiles/22-12-kanigolo.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/22-12-kanigolo.jpg",
+        "width": 22,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-32-12-center",
+      "kind": "moulding",
+      "name": "Center",
+      "note": "32 × 12 mm profile",
+      "image": "/images/profiles/32-12-center.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/32-12-center.jpg",
+        "width": 32,
+        "thickness": 12
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-32-17-center",
+      "kind": "moulding",
+      "name": "Center",
+      "note": "32 × 17 mm profile",
+      "image": "/images/profiles/32-17-center.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/32-17-center.jpg",
+        "width": 32,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-32-17-corner",
+      "kind": "moulding",
+      "name": "Corner",
+      "note": "32 × 17 mm profile",
+      "image": "/images/profiles/32-17-corner.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/32-17-corner.jpg",
+        "width": 32,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-32-17-hr",
+      "kind": "moulding",
+      "name": "Half Round",
+      "note": "32 × 17 mm profile",
+      "image": "/images/profiles/32-17-hr.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/32-17-hr.jpg",
+        "width": 32,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-38-17-corner-kani",
+      "kind": "moulding",
+      "name": "Corner Kani",
+      "note": "38 × 17 mm profile",
+      "image": "/images/profiles/38-17-corner-kani.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/38-17-corner-kani.jpg",
+        "width": 38,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-45-17-center",
+      "kind": "moulding",
+      "name": "Center",
+      "note": "45 × 17 mm profile",
+      "image": "/images/profiles/45-17-center.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/45-17-center.jpg",
+        "width": 45,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-45-17-corner-1",
+      "kind": "moulding",
+      "name": "Corner I",
+      "note": "45 × 17 mm profile",
+      "image": "/images/profiles/45-17-corner-1.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/45-17-corner-1.jpg",
+        "width": 45,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-45-17-corner-2",
+      "kind": "moulding",
+      "name": "Corner II",
+      "note": "45 × 17 mm profile",
+      "image": "/images/profiles/45-17-corner-2.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/45-17-corner-2.jpg",
+        "width": 45,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "moulding-45-17-corner-kani",
+      "kind": "moulding",
+      "name": "Corner Kani",
+      "note": "45 × 17 mm profile",
+      "image": "/images/profiles/45-17-corner-kani.jpg",
+      "size": {
+        "width": 600,
+        "height": 900
+      },
+      "profile": {
+        "image": "/images/profiles/45-17-corner-kani.jpg",
+        "width": 45,
+        "thickness": 17
+      },
+      "finishes": [
+        "white",
+        "teak",
+        "charcoal"
+      ]
+    }
+  ]
+}
