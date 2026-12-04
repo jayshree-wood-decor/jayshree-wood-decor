@@ -99,11 +99,17 @@ export default function ArViewer({
         value: (e as CustomEvent<{ totalProgress: number }>).detail.totalProgress,
       });
     const onLoad = () => setLoadedSrc(viewer.src ?? "");
+    // If AR fails to start, explain why instead of leaving the user on a blank camera.
+    const onArStatus = (e: Event) => {
+      if ((e as CustomEvent<{ status: string }>).detail.status === "failed") setHelp(true);
+    };
     viewer.addEventListener("progress", onProgress);
     viewer.addEventListener("load", onLoad);
+    viewer.addEventListener("ar-status", onArStatus);
     return () => {
       viewer.removeEventListener("progress", onProgress);
       viewer.removeEventListener("load", onLoad);
+      viewer.removeEventListener("ar-status", onArStatus);
     };
   }, [libReady]);
 
@@ -168,7 +174,9 @@ export default function ArViewer({
             ios-src={src.usdz}
             alt={`3D model of ${productName}: ${model.name}, ${finish.name}`}
             ar
-            ar-modes="webxr scene-viewer quick-look"
+            // No "scene-viewer": Google's Scene Viewer intent has been failing since
+            // Oct 2026 (it opens and closes again), so Android uses WebXR in Chrome.
+            ar-modes="webxr quick-look"
             ar-placement="wall"
             ar-scale="fixed"
             camera-controls
@@ -183,6 +191,11 @@ export default function ArViewer({
             {/* Hide model-viewer's default AR button; we render our own below. */}
             <span slot="ar-button" hidden />
             <span slot="progress-bar" hidden />
+            {/* Shown inside the WebXR camera view until the model is placed on a wall. */}
+            <div className="ar__xr-hint" role="status">
+              Point your phone at a plain, well-lit wall and move it slowly side to side. Tap the
+              wall to place the panel.
+            </div>
           </model-viewer>
         ) : null}
         {!loaded && (
@@ -289,9 +302,9 @@ export default function ArViewer({
               </>
             ) : (
               <p>
-                <strong>AR isn’t supported on this device or browser.</strong> Try Chrome on an
-                ARCore-supported Android phone, or Safari on an iPhone / iPad. You can still rotate and
-                zoom the 3D model above.
+                <strong>AR couldn’t start on this device or browser.</strong> On Android, use the
+                latest Chrome with Google Play Services for AR installed and allow camera access. On
+                iPhone / iPad, use Safari. You can still rotate and zoom the 3D model above.
               </p>
             )}
           </div>
